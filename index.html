@@ -79,6 +79,18 @@ main{gap:3.6svh;padding-bottom:6vh}
 .unit{width:19vw}
 }
 @media(max-height:540px){main{gap:8px;padding:10px 0}.eth{width:70px}#poster{height:38px}footer{margin-top:12px}}
+
+/* Keep timer text on the native text layer, including on iOS Safari. */
+main>#clock{filter:none;perspective:none;animation:none;transform:none;text-shadow:none;color:#fff}
+#clock label{color:#fff8d9}
+@media(max-width:900px),(pointer:coarse){
+ #clock .tick,#clock i{animation:none;transform:none;opacity:1}
+ #clock label{font-size:clamp(13px,3.55vw,16px);letter-spacing:.75px}
+ #clock b{font-variant-numeric:tabular-nums}
+ #clock .unit{position:relative}
+ #clock .unit:last-child:after{content:"";position:absolute;bottom:-6px;left:23%;width:54%;height:2px;background:#ffe69d;border-radius:2px;animation:secondPulse 1s ease-out infinite}
+}
+@keyframes secondPulse{from{opacity:1}to{opacity:.15}}
 </style><!--Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
